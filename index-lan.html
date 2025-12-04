@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=2.0">
+  <title>Smart Union - Home</title>
+  <!-- Accessibility check -->
+  <link rel="stylesheet" href="https://unpkg.com/a11y.css@latest/dist/a11y.min.css">
+  <!-- Core styles -->
+  <link rel="stylesheet" href="assets/css/style.css">
+  <!-- Language packages -->
+  <script src="lang/zh-CN.js"></script>
+  <script src="lang/en-US.js"></script>
+</head>
+<body>
+  <!-- Header Navigation -->
+  <header class="header">
+    <div class="container">
+      <div class="logo">Smart Union Welfare Service Platform</div>
+      <nav class="nav">
+        <a href="index.html" class="active" data-i18n="nav.home">Home</a>
+        <a href="welfare-apply.html" data-i18n="nav.welfare-apply">Welfare Application</a>
+        <a href="welfare-query.html" data-i18n="nav.welfare-query">Benefit Inquiry</a>
+        <a href="feedback.html" data-i18n="nav.feedback">Feedback</a>
+      </nav>
+      <div class="settings">
+        <button id="large-font-btn" data-i18n="settings.large-font">Large Font</button>
+        <button id="high-contrast-btn" data-i18n="settings.high-contrast">High Contrast</button>
+        <button id="voice-nav-btn" data-i18n="settings.voice-nav">Voice Navigation</button>
+        <!-- Language Switch -->
+        <select id="language-select" style="padding: 5px; border-radius: 4px; border: 1px solid #fff; background-color: transparent; color: #fff;">
+          <option value="zh-CN">Chinese</option>
+          <option value="en-US">English</option>
+        </select>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="container">
+    <!-- Emergency Alert Module -->
+    <div class="module">
+      <h2 data-i18n="home.urgent-reminder">Urgent Reminder</h2>
+      <p style="color: #e53e3e; font-weight: bold;" data-i18n="home.heat-subsidy-countdown">Heat subsidy application countdown: 3 days left! Click the button below to apply now</p>
+      <a href="welfare-apply.html" class="btn btn-large" data-i18n="home.apply-heat-subsidy">Apply for Heat Subsidy Now</a>
+    </div>
+
+    <!-- User Type Selection -->
+    <div class="module">
+      <h2 data-i18n="home.select-labor-type">Please select your labor type</h2>
+      <select id="labor-type" class="form-control" style="width: 100%; padding: 10px; font-size: 18px;">
+        <option value="formal" data-i18n="home.formal-worker">Formal Worker</option>
+        <option value="outsourcing" data-i18n="home.outsourcing-worker">Outsourcing/Temporary Worker</option>
+        <option value="mobile" data-i18n="home.mobile-worker">Cross-regional Migrant Worker</option>
+        <option value="elderly" data-i18n="home.elderly-worker">Elderly Worker</option>
+      </select>
+    </div>
+
+    <!-- Core Welfare Entrances -->
+    <div class="card-grid">
+      <div class="card">
+        <img src="assets/images/apply.png" alt="Welfare Application Icon" data-i18n="home.welfare-apply" style="width: 48px; margin-bottom: 10px;">
+        <h3 data-i18n="home.welfare-apply">Welfare Application</h3>
+        <p data-i18n="home.welfare-apply-desc">One-click application for hardship allowance, heat subsidy, festival consolation</p>
+        <a href="welfare-apply.html" class="btn" data-i18n="home.welfare-apply">Apply Now</a>
+      </div>
+      <div class="card">
+        <img src="assets/images/query.png" alt="Benefit Inquiry Icon" data-i18n="home.welfare-query" style="width: 48px; margin-bottom: 10px;">
+        <h3 data-i18n="home.welfare-query">Benefit Inquiry</h3>
+        <p data-i18n="home.welfare-query-desc">Check welfare payment progress and historical records in real time</p>
+        <a href="welfare-query.html" class="btn" data-i18n="home.welfare-query">Inquire Now</a>
+      </div>
+      <div class="card">
+        <img src="assets/images/feedback.png" alt="Feedback Icon" data-i18n="home.feedback" style="width: 48px; margin-bottom: 10px;">
+        <h3 data-i18n="home.feedback">Feedback</h3>
+        <p data-i18n="home.feedback-desc">Quick feedback on salary and welfare issues, track progress in real time</p>
+        <a href="feedback.html" class="btn" data-i18n="home.feedback">Submit Feedback</a>
+      </div>
+      <div class="card">
+        <img src="assets/images/help.png" alt="Offline Assistance Icon" data-i18n="home.offline-help" style="width: 48px; margin-bottom: 10px;">
+        <h3 data-i18n="home.offline-help">Offline Assistance</h3>
+        <p data-i18n="home.offline-help-desc">Find nearby union service points for manual help</p>
+        <button class="btn btn-help" onclick="alert(i18n.t('alert.offline-service-point'))" data-i18n="home.view-service-point">View Service Points</button>
+      </div>
+    </div>
+
+    <!-- Accessibility Module (Explicit) -->
+    <div class="module">
+      <h2 data-i18n="home.accessibility-center">Accessibility Center</h2>
+      <div class="card-grid">
+        <div class="card">
+          <h3 data-i18n="home.visual-aid">Visual Aid</h3>
+          <button id="large-font-btn-2" class="btn" data-i18n="settings.large-font">Large Font</button>
+          <button id="high-contrast-btn-2" class="btn" data-i18n="settings.high-contrast">High Contrast Mode</button>
+          <p data-i18n="home.visual-aid-desc">Adapted for workers with decreased vision/color weakness</p>
+        </div>
+        <div class="card">
+          <h3 data-i18n="home.voice-aid">Voice Aid</h3>
+          <button id="voice-nav-btn-2" class="btn" data-i18n="settings.voice-nav">Voice Navigation</button>
+          <p data-i18n="home.voice-aid-desc">Voice-guided operation, no manual clicking required</p>
+        </div>
+        <div class="card">
+          <h3 data-i18n="home.operation-guide">Operation Guide</h3>
+          <button class="btn" onclick="alert(i18n.t('guide.welfare-apply-steps'))" data-i18n="home.view-guide">View Graphic Operation Guide</button>
+          <p data-i18n="home.operation-guide-desc">Learn welfare application in 3 steps, no professional terms</p>
+        </div>
+        <div class="card">
+          <h3 data-i18n="home.offline-help">Offline Assistance</h3>
+          <button class="btn btn-help" onclick="alert(i18n.t('guide.offline-help-info'))" data-i18n="home.view-service-point">Find Nearby Service Points</button>
+          <p data-i18n="home.offline-help-desc">Can't find the entrance? Contact for manual assistance</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Data Visualization: Welfare Acquisition Inequality Comparison -->
+    <div class="module">
+      <h2 data-i18n="home.success-rate-chart">Comparison of welfare application success rates among different labor groups</h2>
+      <canvas id="successRateChart" width="400" height="200"></canvas>
+    </div>
+  </main>
+
+  <!-- Mobile Bottom Navigation -->
+  <nav class="footer-nav">
+    <a href="index.html">
+      <img src="assets/images/home.png" alt="Home" data-i18n="nav.home">
+      <span data-i18n="nav.home">Home</span>
+    </a>
+    <a href="welfare-apply.html">
+      <img src="assets/images/apply.png" alt="Welfare Application" data-i18n="nav.welfare-apply">
+      <span data-i18n="nav.welfare-apply">Welfares</span>
+    </a>
+    <a href="welfare-query.html">
+      <img src="assets/images/query.png" alt="Benefit Inquiry" data-i18n="nav.welfare-query">
+      <span data-i18n="nav.welfare-query">Inquiry</span>
+    </a>
+    <a href="feedback.html">
+      <img src="assets/images/feedback.png" alt="Feedback" data-i18n="nav.feedback">
+      <span data-i18n="nav.feedback">Feedback</span>
+    </a>
+  </nav>
+
+  <!-- Script Imports -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="assets/js/main.js"></script>
+  <script src="assets/js/i18n.js"></script>
+  <script>
+    // Chart.js: Application Success Rate Comparison Chart
+    document.addEventListener('DOMContentLoaded', function() {
+      const ctx = document.getElementById('successRateChart').getContext('2d');
+      new Chart(ctx, {
+        type: 'bar',
+        data: {
+          labels: [
+            i18n.t('home.formal-worker'),
+            i18n.t('home.outsourcing-worker'),
+            i18n.t('home.elderly-worker'),
+            i18n.t('home.mobile-worker')
+          ],
+          datasets: [{
+            label: i18n.t('home.success-rate-chart'),
+            data: [92, 18, 25, 20],
+            backgroundColor: [
+              'rgba(49, 130, 206, 0.8)',
+              'rgba(229, 62, 62, 0.8)',
+              'rgba(247, 127, 0, 0.8)',
+              'rgba(107, 114, 128, 0.8)'
+            ],
+            borderWidth: 1
+          }]
+        },
+        options: {
+          responsive: true,
+          scales: {
+            y: {
+              beginAtZero: true,
+              max: 100,
+              title: {
+                display: true,
+                text: i18n.t('home.success-rate-y')
+              }
+            }
+          },
+          plugins: {
+            title: {
+              display: true,
+              text: i18n.t('home.success-rate-title')
+            },
+            legend: {
+              display: false
+            }
+          }
+        }
+      });
+
+      // Accessibility Feature: Operation Guide
+      function showGuide() {
+        alert(i18n.t('guide.welfare-apply-steps'));
+      }
+
+      // Accessibility Feature: Offline Assistance
+      function showHelp() {
+        alert(i18n.t('guide.offline-help-info'));
+      }
+
+      // Bind accessibility module button events (linked with global logic)
+      document.getElementById('large-font-btn-2').addEventListener('click', function() {
+        document.body.classList.toggle('large-font');
+        localStorage.setItem('largeFont', document.body.classList.contains('large-font'));
+      });
+      document.getElementById('high-contrast-btn-2').addEventListener('click', function() {
+        document.body.classList.toggle('high-contrast');
+        localStorage.setItem('highContrast', document.body.classList.contains('high-contrast'));
+      });
+      document.getElementById('voice-nav-btn-2').addEventListener('click', function() {
+        if ('speechSynthesis' in window) {
+          const utterance = new SpeechSynthesisUtterance();
+          utterance.text = i18n.t('voice.nav-guide');
+          utterance.lang = i18n.currentLang;
+          utterance.rate = 0.9;
+          window.speechSynthesis.speak(utterance);
+        } else {
+          alert(i18n.t('alert.voice-not-supported'));
+        }
+      });
+    });
+  </script>
+</body>
+</html>

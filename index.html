@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=2.0">
+  <title>Smart Union - Home</title>
+  <!-- Accessibility check -->
+  <link rel="stylesheet" href="https://unpkg.com/a11y.css@latest/dist/a11y.min.css">
+  <!-- Core styles -->
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <!-- Header Navigation -->
+  <header class="header">
+    <div class="container">
+      <div class="logo">Smart Union Welfare Service Platform</div>
+      <nav class="nav">
+        <a href="index.html" class="active">Home</a>
+        <a href="welfare-apply.html">Welfare Application</a>
+        <a href="welfare-query.html">Welfare Inquiry</a>
+        <a href="feedback.html">Feedback</a>
+      </nav>
+      <div class="settings">
+        <button id="large-font-btn">Large Font Mode</button>
+        <button id="high-contrast-btn">High Contrast</button>
+        <button id="voice-nav-btn">Voice Navigation</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="container">
+    <!-- Emergency Alert Module -->
+    <div class="module">
+      <h2>Emergency Alert</h2>
+      <p style="color: #e53e3e; font-weight: bold;">3 days left for high temperature subsidy application! Click the button below to apply immediately</p>
+      <a href="welfare-apply.html" class="btn btn-large">Apply for High Temperature Subsidy Now</a>
+    </div>
+
+    <!-- User Type Selection -->
+    <div class="module">
+      <h2>Please select your worker type</h2>
+      <select id="labor-type" class="form-control" style="width: 100%; padding: 10px; font-size: 18px;">
+        <option value="formal">Regular Employee</option>
+        <option value="outsourcing">Outsourced/Temporary Worker</option>
+        <option value="mobile">Cross-region Migrant Worker</option>
+        <option value="elderly">Elderly Worker</option>
+      </select>
+    </div>
+
+    <!-- Core Welfare Entrances -->
+    <div class="card-grid">
+      <div class="card">
+        <img src="assets/images/apply.png" alt="Welfare Application Icon" style="width: 48px; margin-bottom: 10px;">
+        <h3>Welfare Application</h3>
+        <p>One-click application for hardship allowance, high temperature subsidy, and festival condolences</p>
+        <a href="welfare-apply.html" class="btn">Apply Now</a>
+      </div>
+      <div class="card">
+        <img src="assets/images/query.png" alt="Welfare Inquiry Icon" style="width: 48px; margin-bottom: 10px;">
+        <h3>Welfare Inquiry</h3>
+        <p>Real-time check of Welfare distribution progress and history records</p>
+        <a href="welfare-query.html" class="btn">Inquire Now</a>
+      </div>
+      <div class="card">
+        <img src="assets/images/feedback.png" alt="Feedback Icon" style="width: 48px; margin-bottom: 10px;">
+        <h3>Feedback</h3>
+        <p>Quick feedback on salary and Welfare issues with real-time progress tracking</p>
+        <a href="feedback.html" class="btn">Submit Feedback</a>
+      </div>
+      <div class="card">
+        <img src="assets/images/help.png" alt="Offline Assistance Icon" style="width: 48px; margin-bottom: 10px;">
+        <h3>Offline Assistance</h3>
+        <p>Find nearby union service points for in-person help</p>
+        <button class="btn btn-help" onclick="alert('Offline service point: XX City XX District Union Service Center (Address: XX Road XX, Phone: 12345678)')">View Service Points</button>
+      </div>
+    </div>
+
+    <!-- Data Visualization: Welfare Acquisition Inequality Comparison -->
+    <div class="module" style="margin-top: 15px;">
+      <h2>Comparison of Welfare Application Success Rates Among Different Worker Groups</h2>
+      <canvas id="successRateChart" width="400" height="200"></canvas>
+    </div>
+  </main>
+
+  <!-- Mobile Bottom Navigation -->
+  <nav class="footer-nav">
+    <a href="index.html">
+      <img src="assets/images/home.png" alt="Home">
+      <span>Home</span>
+    </a>
+    <a href="welfare-apply.html">
+      <img src="assets/images/apply.png" alt="Welfare Application">
+      <span>Welfares</span>
+    </a>
+    <a href="welfare-query.html">
+      <img src="assets/images/query.png" alt="Welfare Inquiry">
+      <span>Inquiry</span>
+    </a>
+    <a href="feedback.html">
+      <img src="assets/images/feedback.png" alt="Feedback">
+      <span>Feedback</span>
+    </a>
+  </nav>
+
+  <!-- Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="assets/js/main.js"></script>
+  <script>
+    // Chart.js: Application Success Rate Comparison Chart
+    const ctx = document.getElementById('successRateChart').getContext('2d');
+    new Chart(ctx, {
+      type: 'bar',
+      data: {
+        labels: ['Regular Employees', 'Outsourced Workers', 'Elderly Workers', 'Cross-region Migrant Workers'],
+        datasets: [{
+          label: 'Welfare Application Success Rate (%)',
+          data: [92, 18, 25, 20],
+          backgroundColor: [
+            'rgba(49, 130, 206, 0.8)',
+            'rgba(229, 62, 62, 0.8)',
+            'rgba(247, 127, 0, 0.8)',
+            'rgba(107, 114, 128, 0.8)'
+          ],
+          borderWidth: 1
+        }]
+      },
+      options: {
+        responsive: true,
+        scales: {
+          y: {
+            beginAtZero: true,
+            max: 100,
+            title: {
+              display: true,
+              text: 'Success Rate (%)'
+            }
+          }
+        },
+        plugins: {
+          title: {
+            display: true,
+            text: 'Application Success Rates Before Interface Optimization (Source: Union 2025 Statistics)'
+          },
+          legend: {
+            display: false
+          }
+        }
+      }
+    });
+  </script>
+</body>
+</html>

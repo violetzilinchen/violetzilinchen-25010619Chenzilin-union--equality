@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=2.0">
+  <title>Smart Union - Feedback</title>
+  <link rel="stylesheet" href="https://unpkg.com/a11y.css@latest/dist/a11y.min.css">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <!-- Header Navigation -->
+  <header class="header">
+    <div class="container">
+      <div class="logo">Smart Union Welfare Service Platform</div>
+      <nav class="nav">
+        <a href="index.html">Home</a>
+        <a href="welfare-apply.html">Welfare Application</a>
+        <a href="welfare-query.html">Welfare Inquiry</a>
+        <a href="feedback.html" class="active">Feedback</a>
+      </nav>
+      <div class="settings">
+        <button id="large-font-btn">Large Font Mode</button>
+        <button id="high-contrast-btn">High Contrast</button>
+        <button id="voice-nav-btn">Voice Navigation</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="container">
+    <!-- Feedback Form -->
+    <div class="module">
+      <h2>Submit Feedback</h2>
+      <form class="submit-form">
+        <div class="form-group">
+          <label for="feedback-type">Feedback Type (click to select)</label>
+          <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+            <label style="display: flex; align-items: center; gap: 5px;">
+              <input type="radio" name="feedback-type" value="salary" required> Salary Issues
+            </label>
+            <label style="display: flex; align-items: center; gap: 5px;">
+              <input type="radio" name="feedback-type" value="welfare"> Welfare Issues
+            </label>
+            <label style="display: flex; align-items: center; gap: 5px;">
+              <input type="radio" name="feedback-type" value="work-time"> Working Hours Issues
+            </label>
+            <label style="display: flex; align-items: center; gap: 5px;">
+              <input type="radio" name="feedback-type" value="other"> Other Issues
+            </label>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="feedback-phone">Phone Number (receive progress notifications)</label>
+          <input type="tel" id="feedback-phone" required placeholder="Please enter your phone number">
+        </div>
+        <div class="form-group">
+          <label for="feedback-content">Feedback Content (supports voice input)</label>
+          <textarea id="feedback-content" rows="3" placeholder="Please briefly describe your issue"></textarea>
+          <button type="button" class="btn btn-secondary" onclick="voiceInput()">Voice Input</button>
+        </div>
+        <button type="submit" class="btn btn-large">Submit Feedback</button>
+      </form>
+    </div>
+
+    <!-- Feedback Progress Inquiry -->
+    <div class="module">
+      <h2>Feedback Progress Inquiry</h2>
+      <form onsubmit="queryFeedback(event)">
+        <div class="form-group">
+          <label for="feedback-query-phone">Phone Number</label>
+          <input type="tel" id="feedback-query-phone" required placeholder="Please enter your phone number">
+        </div>
+        <button type="submit" class="btn">Inquire Now</button>
+      </form>
+      <div id="feedback-progress" style="margin-top: 20px;">
+        <div class="timeline">
+          <div class="timeline-item">
+            <div class="time">2025-06-15 09:10</div>
+            <div class="content">Submitted salary arrears feedback</div>
+          </div>
+          <div class="timeline-item">
+            <div class="time">2025-06-15 10:30</div>
+            <div class="content">Union has received it and assigned a specialist to handle</div>
+          </div>
+          <div class="timeline-item">
+            <div class="time">2025-06-18 14:20</div>
+            <div class="content">Specialist has contacted the company for verification, company promises to issue within 3 working days</div>
+          </div>
+          <div class="timeline-item">
+            <div class="time">In Progress</div>
+            <div class="content">Waiting for the company to issue salary, we will continue to follow up</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Offline Assistance Entrance -->
+    <div class="module">
+      <h2>Offline Assistance Service Points</h2>
+      <div style="display: flex; gap: 20px; flex-wrap: wrap; margin-top: 10px;">
+        <div class="card" style="flex: 1; min-width: 250px;">
+          <h3>District 22 Joint Service Center (Example)</h3>
+          <p>Address:  1st Floor, SOHO Building, No. 88 Jianguo Road, Chaoyang District, Beijing</p>
+          <p>Tel: 020-12345678</p>
+          <p>Business Hours: Monday to Friday, 9:00–17:00</p>
+          <button class="btn" onclick="showMap()">View Map Navigation</button>
+        </div>
+        <div class="card" style="flex: 1; min-width: 250px;">
+          <h3>Anzhen Street Joint Service Station</h3>
+          <p>Address: 2nd Floor, Community Service Center, No. 5 Anzhenli, Anzhen Subdistrict, Chaoyang District, Beijing</p>
+          <p>Tel: 020-87654321</p>
+          <p>Business Hours: Monday to Sunday, 9:00–18:00</p>
+          <button class="btn" onclick="showMap()">View Map Navigation</button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Mobile Bottom Navigation -->
+  <nav class="footer-nav">
+    <a href="index.html">
+      <img src="assets/images/home.png" alt="Home">
+      <span>Home</span>
+    </a>
+    <a href="welfare-apply.html">
+      <img src="assets/images/apply.png" alt="Welfare Application">
+      <span>Welfares</span>
+    </a>
+    <a href="welfare-query.html">
+      <img src="assets/images/query.png" alt="Welfare Inquiry">
+      <span>Inquiry</span>
+    </a>
+    <a href="feedback.html">
+      <img src="assets/images/feedback.png" alt="Feedback">
+      <span>Feedback</span>
+    </a>
+  </nav>
+
+  <!-- Scripts -->
+  <script src="assets/js/main.js"></script>
+  <script>
+    // Voice input (reusing logic from Welfare application)
+    function voiceInput() {
+      if ('webkitSpeechRecognition' in window || 'SpeechRecognition' in window) {
+        const recognition = new (window.SpeechRecognition || window.webkitSpeechRecognition)();
+        recognition.lang = 'en-US';
+        recognition.interimResults = false;
+        
+        recognition.onresult = function(event) {
+          const transcript = event.results[0][0].transcript;
+          document.getElementById('feedback-content').value = transcript;
+        };
+        
+        recognition.onerror = function(event) {
+          alert('Voice recognition failed: ' + event.error);
+        };
+        
+        recognition.start();
+        alert('Voice input started, please speak your feedback');
+      } else {
+        alert('Your browser does not support voice input, please fill in manually');
+      }
+    }
+
+    // Feedback progress inquiry
+    function queryFeedback(e) {
+      e.preventDefault();
+      alert('Progress inquiry successful! Below is your feedback processing progress');
+    }
+
+    // Map navigation simulation
+    function showMap() {
+      alert('Map navigation opened for you: XX District Union Service Center (XX Road XX). You can choose walking/bus/driving directions');
+    }
+  </script>
+</body>
+</html>

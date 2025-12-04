@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=2.0"
+    />
+    <title>Smart Union - Welfare Application</title>
+    <link
+      rel="stylesheet"
+      href="https://unpkg.com/a11y.css@latest/dist/a11y.min.css"
+    />
+    <link rel="stylesheet" href="assets/css/style.css" />
+  </head>
+  <body>
+    <!-- Header Navigation -->
+    <header class="header">
+      <div class="container">
+        <div class="logo">Smart Union Welfare Service Platform</div>
+        <nav class="nav">
+          <a href="index.html">Home</a>
+          <a href="welfare-apply.html" class="active">Welfare Application</a>
+          <a href="welfare-query.html">Welfare Inquiry</a>
+          <a href="feedback.html">Feedback</a>
+        </nav>
+        <div class="settings">
+          <button id="large-font-btn">Large Font Mode</button>
+          <button id="high-contrast-btn">High Contrast</button>
+          <button id="voice-nav-btn">Voice Navigation</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container">
+      <div class="module">
+        <h2>Welfare Application</h2>
+        <div class="form-group">
+          <label for="labor-type">Worker Type (form adapts automatically after selection)</label>
+          <select id="labor-type" class="form-control">
+            <option value="formal">Regular Employee</option>
+            <option value="outsourcing" selected>Outsourced/Temporary Worker</option>
+            <option value="mobile">Cross-region Migrant Worker</option>
+            <option value="elderly">Elderly Worker</option>
+          </select>
+        </div>
+
+        <!-- Simplified form for outsourced workers -->
+        <div class="form-simplified" style="display: block">
+          <form class="submit-form">
+            <div class="form-group">
+              <label for="name">Name</label>
+              <input
+                type="text"
+                id="name"
+                required
+                placeholder="Please enter your name"
+              />
+            </div>
+            <div class="form-group">
+              <label for="id-card">ID Card Number (last 4 digits only)</label>
+              <input type="text" id="id-card" required placeholder="e.g.: 1234" />
+            </div>
+            <div class="form-group">
+              <label for="phone">Phone Number</label>
+              <input
+                type="tel"
+                id="phone"
+                required
+                placeholder="Please enter your phone number (receive progress notifications)"
+              />
+            </div>
+            <div class="form-group">
+              <label for="welfare-type">Welfare Type</label>
+              <select id="welfare-type" required>
+                <option value="heat">High Temperature Subsidy</option>
+                <option value="difficulty">Hardship Allowance</option>
+                <option value="festival">Festival Condolence</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="description">Application Description (supports voice input)</label>
+              <textarea
+                id="description"
+                rows="3"
+                placeholder="Please briefly describe your application reason"
+              ></textarea>
+              <button
+                type="button"
+                class="btn btn-secondary"
+                onclick="voiceInput()"
+              >
+                Voice Input
+              </button>
+            </div>
+            <!-- <div class="form-group">
+              <label for="proof">Upload Supporting Documents (take photo and upload)</label>
+              <input type="file" id="proof" accept="image/*" />
+            </div> -->
+            <div class="form-group">
+              <label for="proof">Upload Supporting Documents (take photo and upload)</label>
+              <div class="file-upload-wrapper">
+                <input type="file" id="proof" accept="image/*" class="custom-file-input" />
+                <label for="proof" class="file-upload-btn">Choose File</label>
+                <span id="file-name" class="file-name">No file selected</span>
+              </div>
+            </div>
+
+            <button type="submit" class="btn btn-large">Submit Application</button>
+          </form>
+        </div>
+
+        <!-- Full form for regular employees (hidden by default) -->
+        <div class="form-full" style="display: none">
+          <form class="submit-form">
+            <div class="form-group">
+              <label for="formal-name">Name</label>
+              <input
+                type="text"
+                id="formal-name"
+                required
+                placeholder="Please enter your name"
+              />
+            </div>
+            <div class="form-group">
+              <label for="formal-id">Employee ID</label>
+              <input
+                type="text"
+                id="formal-id"
+                required
+                placeholder="Please enter your regular employee ID"
+              />
+            </div>
+            <div class="form-group">
+              <label for="formal-department">Department</label>
+              <input
+                type="text"
+                id="formal-department"
+                required
+                placeholder="Please enter your department"
+              />
+            </div>
+            <div class="form-group">
+              <label for="formal-id-card">ID Card Number</label>
+              <input
+                type="text"
+                id="formal-id-card"
+                required
+                placeholder="Please enter your full ID card number"
+              />
+            </div>
+            <div class="form-group">
+              <label for="formal-phone">Phone Number</label>
+              <input
+                type="tel"
+                id="formal-phone"
+                required
+                placeholder="Please enter your phone number"
+              />
+            </div>
+            <div class="form-group">
+              <label for="formal-welfare">Welfare Type</label>
+              <select id="formal-welfare" required>
+                <option value="heat">High Temperature Subsidy</option>
+                <option value="difficulty">Hardship Allowance</option>
+                <option value="festival">Festival Condolence</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="formal-description">Application Description</label>
+              <textarea
+                id="formal-description"
+                rows="5"
+                required
+                placeholder="Please describe your application reason in detail"
+              ></textarea>
+            </div>
+            <div class="form-group">
+              <label for="formal-proof">Upload Supporting Documents (scanned copies)</label>
+              <input
+                type="file"
+                id="formal-proof"
+                accept="image/*,application/pdf"
+                required
+              />
+            </div>
+            <button type="submit" class="btn btn-large">Submit Application</button>
+          </form>
+        </div>
+      </div>
+
+      <!-- Eligibility Check Module -->
+      <div class="module">
+        <h2>Welfare Eligibility Pre-check</h2>
+        <form onsubmit="checkQualification(event)">
+          <div class="form-group">
+            <label for="check-phone">Phone Number</label>
+            <input
+              type="tel"
+              id="check-phone"
+              required
+              placeholder="Please enter your phone number"
+            />
+          </div>
+          <div class="form-group">
+            <label for="check-type">Welfare Type to Check</label>
+            <select id="check-type" required>
+              <option value="heat">High Temperature Subsidy</option>
+              <option value="difficulty">Hardship Allowance</option>
+            </select>
+          </div>
+          <button type="submit" class="btn">Check Now</button>
+        </form>
+        <div
+          id="qualification-result"
+          style="margin-top: 20px; font-weight: bold"
+        ></div>
+      </div>
+    </main>
+
+    <!-- Mobile Bottom Navigation -->
+    <nav class="footer-nav">
+      <a href="index.html">
+        <img src="assets/images/home.png" alt="Home" />
+        <span>Home</span>
+      </a>
+      <a href="welfare-apply.html">
+        <img src="assets/images/apply.png" alt="Welfare Application" />
+        <span>Welfares</span>
+      </a>
+      <a href="welfare-query.html">
+        <img src="assets/images/query.png" alt="Welfare Inquiry" />
+        <span>Inquiry</span>
+      </a>
+      <a href="feedback.html">
+        <img src="assets/images/feedback.png" alt="Feedback" />
+        <span>Feedback</span>
+      </a>
+    </nav>
+
+    <!-- Scripts -->
+    <script src="assets/js/main.js"></script>
+    <script>
+      // Voice input function (simulating Voiceflow Widget)
+      function voiceInput() {
+        if (
+          "webkitSpeechRecognition" in window ||
+          "SpeechRecognition" in window
+        ) {
+          const recognition = new (window.SpeechRecognition ||
+            window.webkitSpeechRecognition)();
+          recognition.lang = "en-US";
+          recognition.interimResults = false;
+
+          recognition.onresult = function (event) {
+            const transcript = event.results[0][0].transcript;
+            document.getElementById("description").value = transcript;
+          };
+
+          recognition.onerror = function (event) {
+            alert("Voice recognition failed: " + event.error);
+          };
+
+          recognition.start();
+          alert("Voice input started, please speak your request");
+        } else {
+          alert("Your browser does not support voice input, please fill in manually");
+        }
+      }
+
+      // Eligibility check logic
+      function checkQualification(e) {
+        e.preventDefault();
+        const phone = document.getElementById("check-phone").value;
+        const type = document.getElementById("check-type").value;
+        const resultEl = document.getElementById("qualification-result");
+
+        // Simulate eligibility check results for outsourced workers
+        if (phone.endsWith("8")) {
+          resultEl.textContent = `✅ You are eligible for ${
+            type === "heat" ? "high temperature subsidy" : "hardship allowance"
+          }, you can submit the application directly`;
+          resultEl.style.color = "#38a169";
+        } else {
+          resultEl.textContent = `❌ You are not currently eligible for ${
+            type === "heat" ? "high temperature subsidy" : "hardship allowance"
+          } (Reason: Data not recorded)`;
+          resultEl.style.color = "#e53e3e";
+        }
+      }
+    
+      // 处理文件选择显示
+      document.getElementById('proof').addEventListener('change', function() {
+        const fileName = this.files.length > 0 ? this.files[0].name : 'No file selected';
+        document.getElementById('file-name').textContent = fileName;
+      });
+
+    </script>
+  </body>
+</html>
